@@ -11,16 +11,6 @@
 - 점수표 직접 수정, JSON 내보내기/불러오기
 - 서버/DB 불필요
 
-## 0원 배포 방법 — GitHub Pages
-1. GitHub에서 새 Public repository 생성
-2. 이 폴더의 `index.html`, `styles.css`, `app.js`, `data.js`를 업로드
-3. Repository → Settings → Pages
-4. Source에서 `Deploy from a branch`
-5. Branch `main`, folder `/ (root)` 선택 후 Save
-6. 잠시 후 `https://아이디.github.io/저장소이름/` 주소가 생성됩니다.
-
-GitHub Pages의 공개 정적 사이트 범위 내에서는 서버를 따로 운영하지 않으므로 서버비가 들지 않습니다.
-
 ## 중요한 점
 - `점수표 직접 수정`은 사용자의 브라우저 localStorage에만 저장됩니다.
 - 모든 사용자에게 점수표 업데이트를 배포하려면 `data.js`를 수정한 뒤 GitHub에 다시 올리세요.
