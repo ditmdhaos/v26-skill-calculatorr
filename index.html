@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>컴투스프로야구 V26 스킬 점수 계산기</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">COM2US PRO BASEBALL V26</div>
+        <h1>스킬 점수 계산기</h1>
+        <p>스크린샷을 올리거나 스킬을 직접 선택하면 자동으로 합산합니다. <small style='opacity:.55'>OCR v2</small></p>
+      </div>
+      <div class="zero-cost">서버비 0원 · 브라우저 내 처리</div>
+    </header>
+
+    <section class="panel">
+      <div class="segmented" id="typeTabs">
+        <button class="active" data-type="batter">타자</button>
+        <button data-type="pitcher">투수</button>
+      </div>
+
+      <div class="filters">
+        <label>카드 종류
+          <select id="cardType">
+            <option value="signature">시그니처</option>
+            <option value="impact">임팩트</option>
+            <option value="golden">골든글러브</option>
+            <option value="allstar">올스타</option>
+            <option value="national">국가대표</option>
+            <option value="other" selected>기타</option>
+          </select>
+        </label>
+        <label id="handLabel">타격 타입
+          <select id="handedness">
+            <option value="">선택 안 함</option>
+            <option value="좌타">좌타</option>
+            <option value="우타">우타</option>
+            <option value="양타">양타</option>
+          </select>
+        </label>
+        <label id="roleLabel">타순/배치
+          <select id="role">
+            <option value="">선택 안 함</option>
+            <option value="배치">타순 배치</option>
+            <option value="배치X">타순 미배치</option>
+            <option value="타순0">조건 0</option>
+          </select>
+        </label>
+        <label id="extraLabel">주루
+          <select id="extra">
+            <option value="">선택 안 함</option>
+            <option value="129이하">129 이하</option>
+            <option value="130~141">130~141</option>
+            <option value="142+">142 이상</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel upload-panel">
+      <div class="section-title">
+        <h2>스크린샷 자동 인식</h2>
+        <span id="ocrStatus">대기 중</span>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="imageInput" accept="image/*">
+        <strong>📷 스크린샷 업로드</strong>
+        <small>클릭 또는 이미지를 이곳에 드롭</small>
+      </label>
+      <img id="preview" class="preview hidden" alt="업로드 미리보기">
+      <textarea id="ocrText" class="hidden" placeholder="OCR 원문"></textarea>
+      <div class="actions">
+        <button id="analyzeBtn" class="primary" disabled>이미지 분석</button>
+        <button id="showOcrBtn" class="ghost">OCR 원문 보기</button>
+      </div>
+      <p class="hint">OCR은 브라우저에서 동작합니다. 이미지는 서버에 저장하지 않습니다.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>스킬 입력</h2>
+        <button id="addSkill" class="ghost small">+ 스킬 추가</button>
+      </div>
+      <div id="skillRows"></div>
+      <div class="total-card">
+        <span>총 스킬 점수</span>
+        <strong id="total">0.00</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <details>
+        <summary>점수표 직접 수정 / 백업</summary>
+        <p class="hint">여기서 수정한 값은 이 기기의 브라우저에 저장됩니다. 전체 사용자에게 반영하려면 data.js를 수정해 다시 배포하면 됩니다.</p>
+        <div class="editor-actions">
+          <button id="exportData" class="ghost">JSON 내보내기</button>
+          <label class="filebtn">JSON 불러오기<input id="importData" type="file" accept=".json,application/json"></label>
+          <button id="resetData" class="danger">기본값 복원</button>
+        </div>
+        <div id="dataEditor"></div>
+      </details>
+    </section>
+
+    <footer>
+      비공식 팬메이드 계산기 · 게임사와 무관
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
